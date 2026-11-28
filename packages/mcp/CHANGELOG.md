@@ -1,5 +1,16 @@
 # @mastra/mcp
 
+## 2.11.1-alpha.1
+
+### Patch Changes
+
+- Mastra MCP clients no longer overwrite the `io.modelcontextprotocol/ui` (MCP Apps) extension capability. A server's `capabilities.extensions` are merged as configured: set `io.modelcontextprotocol/ui` to `false` or `null` to opt out of the extension, or to an object to customise its settings. Other extension entries pass through unchanged, and the `io.modelcontextprotocol/tasks` extension is still added when `tasks` is enabled. Enabling the dedicated `tasks` option takes precedence: it advertises `io.modelcontextprotocol/tasks` as `{}`, overriding any entry set for that id (including `false`, `null` or a custom object). ([#31820](https://github.com/mastra-ai/mastra/pull/31820))
+
+  Fixes #31295.
+
+- Updated dependencies [[`5802c25`](https://github.com/mastra-ai/mastra/commit/5802c259bfc26cd299618f8643bc3e7583c0a1f9), [`5802c25`](https://github.com/mastra-ai/mastra/commit/5802c259bfc26cd299618f8643bc3e7583c0a1f9), [`a6dfa7b`](https://github.com/mastra-ai/mastra/commit/a6dfa7b8cde36c40fe54e34d01350c7eeae2d918), [`70daf9a`](https://github.com/mastra-ai/mastra/commit/70daf9acfb7e69ed3921eb7d8b0250cce318330f)]:
+  - @mastra/core@1.87.0-alpha.6
+
 ## 2.11.1-alpha.0
 
 ### Patch Changes
